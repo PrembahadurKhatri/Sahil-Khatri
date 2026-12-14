@@ -25,11 +25,12 @@ export default function App() {
     };
   }, [loading]);
 
-  if (loading) {
-    return <Loader onComplete={() => setLoading(false)} />;
-  }
-
+  // The page content is always rendered; the loader is a full-screen overlay
+  // on top of it. That way search engines see the real content (name, bio,
+  // projects) straight away instead of only the loading animation.
   return (
+    <>
+    {loading && <Loader onComplete={() => setLoading(false)} />}
     <div className="relative isolate min-h-screen bg-base text-ink">
       <CursorGlow />
       <ScrollProgressBar />
@@ -46,5 +47,6 @@ export default function App() {
       <Footer />
       <WhatsAppButton />
     </div>
+    </>
   );
 }
