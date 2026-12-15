@@ -37,7 +37,10 @@ import {
 // -----------------------------------------------------------------------
 
 export const profile = {
-  name: "Prem Bahadur Khatri",
+  // Main display name (what people search for), plus the full name shown under it.
+  name: "Prem Khatri",
+  fullName: "Prem Bahadur Khatri",
+  alsoKnownAs: "Sahil Khatri",
   logo: "/logoss.png",
   roles: ["Full-Stack Developer", "Backend-Focused Engineer", "Problem Solver"],
   tagline: "I build fast, reliable web applications from database to interface.",
