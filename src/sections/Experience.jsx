@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
-import PinnedHorizontal from "../components/PinnedHorizontal.jsx";
+import { motion } from "framer-motion";
 import { FaBriefcase, FaRocket, FaLaptopCode } from "react-icons/fa";
 import { FiArrowUpRight, FiCheck, FiMapPin } from "react-icons/fi";
 import PulseDot from "../components/PulseDot.jsx";
@@ -100,17 +99,6 @@ const heading = (
 );
 
 export default function Experience() {
-  const reduceMotion = useReducedMotion();
-  if (!reduceMotion) {
-    return (
-      <PinnedHorizontal id="experience" heading={heading} background cardClassName="w-[84vw] sm:w-[66vw] lg:w-[calc((100%-1.5rem)/2)]">
-        {experience.map((job, i) => (
-          <JobCard key={job.role + job.period} job={job} index={i} stacked />
-        ))}
-      </PinnedHorizontal>
-    );
-  }
-
   return (
     <section id="experience" className="relative py-16 md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-surface/40" />
