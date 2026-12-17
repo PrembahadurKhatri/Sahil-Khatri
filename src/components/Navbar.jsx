@@ -70,7 +70,7 @@ export default function Navbar({ theme, toggleTheme }) {
           }`}
         >
           <button type="button" onClick={() => scrollTo("hero")} className="flex shrink-0 items-center gap-2.5">
-            <img src={profile.logo} alt={profile.name} className="h-8 w-auto object-contain md:h-9 dark:brightness-[2.2] dark:saturate-[1.3] dark:drop-shadow-[0_0_10px_rgb(70_186_134_/_0.35)]" />
+            <img src={profile.logo} alt={profile.name} width="44" height="44" className="h-10 w-10 rounded-full object-cover shadow-md ring-1 ring-gold/40 md:h-11 md:w-11" />
           </button>
 
           <ul className="hidden items-center gap-1 rounded-full border border-line/70 bg-base/50 px-1.5 py-1.5 lg:flex">

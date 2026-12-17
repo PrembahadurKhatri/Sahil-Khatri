@@ -133,7 +133,7 @@ export default function Loader({ onComplete }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2, ease }}
-                className="relative h-12 w-auto object-contain md:h-16 dark:brightness-[2.2] dark:saturate-[1.3] dark:drop-shadow-[0_0_14px_rgb(70_186_134_/_0.45)]"
+                className="relative h-28 w-28 rounded-full object-cover shadow-xl md:h-36 md:w-36"
               />
             </motion.div>
 
