@@ -305,6 +305,21 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
+/* Floating WhatsApp button: rings, rotating halo, shine sweep, sparkles */
+.wa-ring { background: rgb(37 211 102 / 0.45); animation: wa-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.wa-halo {
+  background: conic-gradient(from 0deg, transparent 0 55%, #d9ffe6 70%, #25d366 80%, transparent 92%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: wa-spin 3s linear infinite;
+}
+.wa-shine { background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent); transform: skewX(-20deg); animation: wa-shine 3.2s ease-in-out infinite; }
+.wa-spark { opacity: 0; animation: wa-twinkle 3s ease-in-out infinite; filter: drop-shadow(0 0 4px rgb(37 211 102 / 0.9)); }
+@keyframes wa-ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes wa-spin { to { transform: rotate(360deg); } }
+@keyframes wa-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+@keyframes wa-twinkle { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 20% { opacity: 1; transform: scale(1) rotate(45deg); } 40% { opacity: 0; transform: scale(0.4) rotate(90deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

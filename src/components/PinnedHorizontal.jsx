@@ -55,9 +55,9 @@ export default function PinnedHorizontal({ id, heading, children, cardClassName,
         <div className="container-x relative w-full [&>div]:!mb-5 md:[&>div]:!mb-7 [&_h2]:md:!text-[2.6rem]">{heading}</div>
 
         <div className="container-x relative w-full">
-          <motion.div ref={trackRef} style={{ x }} className="flex items-start gap-5 will-change-transform md:gap-6">
+          <motion.div ref={trackRef} style={{ x }} className="flex items-stretch gap-5 will-change-transform md:gap-6">
             {cards.map((card, i) => (
-              <div key={i} className={`shrink-0 ${cardClassName}`}>
+              <div key={i} className={`flex shrink-0 [&>*]:w-full ${cardClassName}`}>
                 {card}
               </div>
             ))}

@@ -1,10 +1,8 @@
-import { FaAward, FaGraduationCap } from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import IconTile from "../components/IconTile.jsx";
-import { education, certifications } from "../data/content.js";
-
-const CERT_COLORS = ["#FF9900", "#0866FF", "#FF6F00", "#47A248"];
+import { education } from "../data/content.js";
 
 export default function Education() {
   return (
@@ -12,8 +10,8 @@ export default function Education() {
       <div className="container-x">
         <SectionHeading eyebrow="Education" title="Academic background" />
 
-        <div className="grid gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-7">
+        <div>
+          <div>
             <ol className="relative pl-12">
               <span
                 className="absolute left-[19px] top-0 h-full w-px"
@@ -37,33 +35,6 @@ export default function Education() {
             </ol>
           </div>
 
-          <div className="md:col-span-5">
-            <Reveal>
-              <h3 className="mb-5 font-display text-xl font-medium text-ink">
-                Certifications
-              </h3>
-            </Reveal>
-            <ul className="flex flex-col gap-3">
-              {certifications.map((cert, i) => (
-                <Reveal
-                  as="li"
-                  key={cert.title}
-                  delay={0.05 * i}
-                  whileHover={{ x: 4 }}
-                  className="card-premium group flex items-center gap-3 rounded-2xl px-4 py-4 sm:gap-4"
-                >
-                  <IconTile icon={FaAward} color={CERT_COLORS[i % CERT_COLORS.length]} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-ink">{cert.title}</p>
-                    <p className="mt-0.5 text-xs text-ink-faint">{cert.issuer}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-gold/40 px-2.5 py-1 text-xs font-semibold text-gold">
-                    {cert.year}
-                  </span>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

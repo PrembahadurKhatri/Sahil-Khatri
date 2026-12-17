@@ -54,7 +54,7 @@ function ProjectCard({ project, index, compact = false }) {
       ref={spotlight.ref}
       onMouseMove={spotlight.onMouseMove}
       whileHover={{ y: -6 }}
-      className="card-premium spotlight group flex flex-col overflow-hidden rounded-3xl"
+      className="card-premium spotlight group flex h-full flex-col overflow-hidden rounded-3xl"
     >
       <div className={`relative m-2 flex items-center justify-center overflow-hidden rounded-[1.35rem] bg-base/70 ${compact ? "h-28 px-6 py-3" : "h-48 px-6 pb-5 pt-14 sm:h-52 sm:p-8"}`}>
         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />

@@ -149,13 +149,6 @@ export const education = [
   },
 ];
 
-export const certifications = [
-  { title: "AWS Certified Developer — Associate", issuer: "Amazon Web Services", year: "2025" },
-  { title: "Professional Full-Stack Engineer", issuer: "Meta", year: "2024" },
-  { title: "TensorFlow Developer Certificate", issuer: "Google", year: "2024" },
-  { title: "MongoDB Certified Developer", issuer: "MongoDB Inc.", year: "2023" },
-];
-
 export const experience = [
   {
     period: "2025 — Present",
