@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import PinnedHorizontal from "../components/PinnedHorizontal.jsx";
 import { FiArrowUpRight, FiChevronDown, FiChevronUp, FiGithub } from "react-icons/fi";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
@@ -40,10 +41,12 @@ function StatusBadge() {
   );
 }
 
-function ProjectCard({ project, index }) {
+// compact: the shorter version used inside the horizontal slider, so a whole
+// card fits on one screen.
+function ProjectCard({ project, index, compact = false }) {
   const { title, ongoing } = useCleanTitle(project.title);
   const [expanded, setExpanded] = useState(false);
-  const isLong = project.description.length > READ_MORE_THRESHOLD;
+  const isLong = project.description.length > (compact ? 90 : READ_MORE_THRESHOLD);
   const spotlight = useSpotlight();
 
   return (
@@ -53,7 +56,7 @@ function ProjectCard({ project, index }) {
       whileHover={{ y: -6 }}
       className="card-premium spotlight group flex flex-col overflow-hidden rounded-3xl"
     >
-      <div className="relative m-2 flex h-48 items-center justify-center overflow-hidden rounded-[1.35rem] bg-base/70 px-6 pb-5 pt-14 sm:h-52 sm:p-8">
+      <div className={`relative m-2 flex items-center justify-center overflow-hidden rounded-[1.35rem] bg-base/70 ${compact ? "h-28 px-6 py-3" : "h-48 px-6 pb-5 pt-14 sm:h-52 sm:p-8"}`}>
         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />
         <div
           aria-hidden="true"
@@ -76,16 +79,16 @@ function ProjectCard({ project, index }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+      <div className={`flex flex-1 flex-col px-5 sm:px-6 ${compact ? "pb-4 pt-2" : "pb-5 pt-4 sm:pb-6"}`}>
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-xl font-medium text-ink transition-colors sm:text-2xl duration-300 group-hover:text-gold">
+          <h3 className={`font-display text-xl font-medium text-ink transition-colors duration-300 group-hover:text-gold ${compact ? "" : "sm:text-2xl"}`}>
             {title}
           </h3>
           {ongoing && <StatusBadge />}
         </div>
-        <p className="mt-1 text-sm font-medium text-accent">{project.tagline}</p>
+        <p className={`mt-1 text-sm font-medium text-accent ${compact ? "line-clamp-1" : ""}`}>{project.tagline}</p>
 
-        <p className={`mt-3 text-sm leading-relaxed text-ink-muted ${expanded ? "" : "line-clamp-3"}`}>
+        <p className={`mt-3 text-sm leading-relaxed text-ink-muted ${expanded ? (compact ? "max-h-24 overflow-y-auto pr-1" : "") : compact ? "line-clamp-2" : "line-clamp-3"}`}>
           {project.description}
         </p>
         {isLong && (
@@ -99,8 +102,8 @@ function ProjectCard({ project, index }) {
           </button>
         )}
 
-        <ul className="mb-6 mt-5 flex flex-wrap gap-2">
-          {project.tags.slice(0, 5).map((tag) => {
+        <ul className={`flex flex-wrap gap-2 ${compact ? "mb-4 mt-3" : "mb-6 mt-5"}`}>
+          {project.tags.slice(0, compact ? 3 : 5).map((tag) => {
             const tech = techFor(tag);
             return (
               <motion.li
@@ -120,7 +123,7 @@ function ProjectCard({ project, index }) {
           })}
         </ul>
 
-        <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line pt-5">
+        <div className={`mt-auto flex flex-wrap items-center gap-3 border-t border-line ${compact ? "pt-4" : "pt-5"}`}>
           {/* A project can list several live sites (`lives`) or a single one (`live`). */}
           {(project.lives ?? [{ label: "Live Site", url: project.live }]).map((site) => (
             <a key={site.url} href={site.url} target="_blank" rel="noreferrer" className="btn-primary shine px-5 py-2.5 text-xs">
@@ -146,15 +149,30 @@ function ProjectCard({ project, index }) {
   );
 }
 
+const heading = (
+  <SectionHeading
+    eyebrow="Selected Work"
+    title="Things I've built"
+    description="A few real, shipped projects — client sites and products, live in production."
+  />
+);
+
 export default function Projects() {
+  const reduceMotion = useReducedMotion();
+  if (!reduceMotion) {
+    return (
+      <PinnedHorizontal id="projects" heading={heading} cardClassName="w-[84vw] sm:w-[60vw] md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]">
+        {projects.map((project, i) => (
+          <ProjectCard key={project.id} project={project} index={i} compact />
+        ))}
+      </PinnedHorizontal>
+    );
+  }
+
   return (
     <section id="projects" className="relative py-16 md:py-32">
       <div className="container-x">
-        <SectionHeading
-          eyebrow="Selected Work"
-          title="Things I've built"
-          description="A few real, shipped projects — client sites and products, live in production."
-        />
+        {heading}
 
         <div className="grid gap-5 md:grid-cols-2 md:items-start md:gap-6">
           {projects.map((project, i) => (

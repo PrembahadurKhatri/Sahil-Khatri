@@ -41,8 +41,7 @@ export const profile = {
   name: "Prem Khatri",
   fullName: "Prem Bahadur Khatri",
   alsoKnownAs: "Sahil Khatri",
-  // Round portrait for the navbar and loader (the footer keeps the PBK logo).
-  logo: "/mylogo-mark.webp",
+  logo: "/logoss.png",
   roles: ["Full-Stack Developer", "Backend-Focused Engineer", "Problem Solver"],
   tagline: "I build fast, reliable web applications from database to interface.",
   bio: "I'm a full-stack developer who enjoys the whole path from a data model to a finished interface. Most of my work lives in React on the front end and Node.js/Express on the back — with a habit of caring about the parts nobody sees, like clean APIs, sane auth, and code the next person can actually read.",
@@ -160,11 +159,15 @@ export const certifications = [
 export const experience = [
   {
     period: "2025 — Present",
-    role: "Senior Full-Stack Developer",
-    company: "Independent / Freelance",
+    role: "Full-Stack Developer",
+    company: "Asva Innovation Lab",
+    companyUrl: "https://asva.com.np/",
+    current: true,
+    location: "Pokhara, Nepal",
     description:
-      "Design and build full-stack products end-to-end for founders and small teams — from data model to deployed UI. Recent focus: admin CMS platforms, authentication systems, and performance-first marketing sites.",
-    tags: ["React", "Node.js", "MongoDB", "System Design"],
+      "Building custom web platforms for clients at a Pokhara software studio — from data model and APIs to the finished interface. Shipped products such as Tuition Teacher Pokhara: tutor registration, an admin panel with hiring and revenue tracking, and signed service agreements.",
+    highlights: ["Client web apps end to end", "Admin dashboards & reporting", "Auth, uploads & e-signatures"],
+    tags: ["Next.js", "React", "Node.js", "MongoDB", "TypeScript"],
   },
   {
     period: "2023 — 2025",
