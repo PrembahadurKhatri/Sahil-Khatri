@@ -12,11 +12,9 @@ export default function Footer() {
       <div className="container-x relative flex flex-col items-center gap-8 py-12 text-center md:flex-row md:justify-between md:py-14 md:text-left">
         <div>
           <img
-            src={profile.logoFull}
+            src="/logoss.png"
             alt={profile.name}
-            width="112"
-            height="112"
-            className="mx-auto h-24 w-24 rounded-2xl bg-white object-contain p-1 shadow-lg md:mx-0 md:h-28 md:w-28"
+            className="mx-auto h-12 w-auto object-contain brightness-[2.2] saturate-[1.3] drop-shadow-[0_0_12px_rgb(70_186_134_/_0.45)] md:mx-0 md:h-14"
           />
           <p className="mt-2 text-sm text-white/60">{profile.tagline}</p>
         </div>
