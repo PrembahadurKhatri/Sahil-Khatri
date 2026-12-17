@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { FaBriefcase, FaRocket, FaLaptopCode } from "react-icons/fa";
 import { FiArrowUpRight, FiCheck, FiMapPin } from "react-icons/fi";
 import PulseDot from "../components/PulseDot.jsx";
@@ -24,8 +25,15 @@ function JobCard({ job, index, stacked = false }) {
       onMouseMove={spotlight.onMouseMove}
       delay={index * 0.06}
       whileHover={{ y: -4 }}
-      className={`card-premium spotlight group grid gap-4 rounded-3xl p-5 ${stacked ? "md:p-6" : "md:grid-cols-[13rem,1fr] md:gap-10 md:p-8"}`}
+      className={`card-premium spotlight group relative grid h-full content-start gap-4 overflow-hidden rounded-3xl p-5 ${stacked ? "md:p-6" : "md:grid-cols-[13rem,1fr] md:gap-10 md:p-8"}`}
     >
+      {/* Big faint number in the corner */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none !absolute -right-2 -top-6 select-none font-display text-[7rem] font-semibold leading-none text-ink/[0.05] transition-colors duration-500 group-hover:text-gold/[0.12] md:text-[9rem]"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
       <div className={`flex items-center gap-4 ${stacked ? "" : "md:flex-col md:items-start"}`}>
         <IconTile icon={meta.icon} color={meta.color} size="lg" />
         <div className="flex flex-col gap-1.5">
@@ -99,16 +107,41 @@ const heading = (
 );
 
 export default function Experience() {
+  const listRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
   return (
     <section id="experience" className="relative py-16 md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-surface/40" />
       <div className="container-x relative">
         {heading}
 
-        <div className="flex flex-col gap-5">
-          {experience.map((job, i) => (
-            <JobCard key={job.role + job.period} job={job} index={i} />
-          ))}
+        <div ref={listRef} className="relative pl-12 md:pl-20">
+          {/* Timeline rail: fills from top to bottom as you scroll */}
+          <span aria-hidden="true" className="absolute bottom-0 left-[15px] top-0 w-px bg-line md:left-[23px]" />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: fill }}
+            className="absolute bottom-0 left-[14px] top-0 w-[3px] origin-top rounded-full bg-gradient-to-b from-gold via-accent to-gold md:left-[22px]"
+          />
+
+          {/* auto-rows-fr: every card is as tall as the tallest one */}
+          <ol className="grid auto-rows-fr gap-5 md:gap-6">
+            {experience.map((job, i) => (
+              <li key={job.role + job.period} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-12 top-6 z-10 grid h-8 w-8 place-items-center rounded-full border border-gold/60 font-display text-[11px] font-semibold md:-left-20 md:top-8 md:h-12 md:w-12 md:text-sm"
+                  style={{ background: "rgb(var(--color-base))", color: "rgb(var(--color-gold))", boxShadow: "0 0 0 6px rgb(var(--color-base))" }}
+                >
+                  {job.current && <span className="absolute inset-0 animate-ping rounded-full border border-accent/60" />}
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <JobCard job={job} index={i} />
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
