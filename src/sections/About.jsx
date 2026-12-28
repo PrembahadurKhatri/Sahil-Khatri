@@ -17,9 +17,6 @@ const ORBIT_ITEMS = stats.map((stat, i) => ({ key: stat.label, ...stat, ...STAT_
 export default function About() {
   return (
     <section id="about" className="relative overflow-hidden py-16 md:py-28">
-      {/* Soft colour pools so the section isn't flat */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-24 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[110px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-gold/10 blur-[110px]" />
 
       <div className="container-x relative">
         <SectionHeading eyebrow="About Me" title="A little about how I work" />
@@ -27,9 +24,20 @@ export default function About() {
         <div className="grid gap-12 md:grid-cols-12 md:items-start md:gap-10">
           <div className="md:col-span-6">
             <Reveal>
-              <p className="border-l-2 border-gold/60 pl-5 font-display text-lg leading-relaxed text-ink sm:text-xl md:pl-6 md:text-2xl">
-                {profile.bio}
-              </p>
+              <div className="space-y-5 border-l-2 border-gold/60 pl-5 md:pl-6">
+                {profile.bio.map((para, i) => (
+                  <p
+                    key={i}
+                    className={
+                      i === 0
+                        ? "font-display text-lg leading-relaxed text-ink sm:text-xl"
+                        : "text-[0.95rem] leading-relaxed text-ink-muted sm:text-[1.02rem]"
+                    }
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
             </Reveal>
           </div>
 

@@ -121,7 +121,6 @@ export default function Experience() {
 
   return (
     <section id="experience" className="relative py-16 md:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-surface/40" />
       <div className="container-x relative">
         {heading}
 

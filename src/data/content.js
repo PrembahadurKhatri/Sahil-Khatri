@@ -46,7 +46,12 @@ export const profile = {
   tagline: "I build fast, reliable web applications from database to interface.",
   // Short line for the hero; the longer bio below is used in About.
   intro: "Full-stack developer from Pokhara building fast, reliable web apps — React on the front, Node.js and Express on the back, with clean APIs, secure auth and code that's easy to maintain.",
-  bio: "I'm a full-stack developer who enjoys the whole path from a data model to a finished interface. Most of my work lives in React on the front end and Node.js/Express on the back — with a habit of caring about the parts nobody sees, like clean APIs, sane auth, and code the next person can actually read.",
+  // About section text, one string per paragraph.
+  bio: [
+    "I'm a full-stack developer who enjoys building applications from the ground up — from designing data models and developing backend logic to crafting polished, responsive user interfaces. I primarily work with React on the front end and Node.js/Express on the back end, bringing both sides together to create applications that are functional, scalable, and easy to use.",
+    "I care about more than just making things work. I enjoy designing clean and well-structured APIs, implementing secure authentication, managing databases, and writing maintainable code that other developers can easily understand and build upon. I believe a great application isn't just about what users see on the screen, but also about the thoughtful engineering happening behind it.",
+    "Through working on projects across different domains, I've gained experience turning ideas into practical digital products, solving real-world problems, and continuously learning new technologies. I'm always exploring better ways to build, improve my skills, and create meaningful experiences through code.",
+  ],
   location: "Pokhara,Nepal",
   email: "sahilkhatrii750@gmail.com",
   phone: "+977 9827169125",

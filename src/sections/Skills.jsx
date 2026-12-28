@@ -63,7 +63,7 @@ export default function Skills() {
   const reduceMotion = useReducedMotion();
   if (!reduceMotion) {
     return (
-      <PinnedHorizontal id="skills" heading={heading} background cardClassName="w-[84vw] sm:w-[66vw] lg:w-[calc((100%-1.5rem)/2)]">
+      <PinnedHorizontal id="skills" heading={heading} cardClassName="w-[84vw] sm:w-[66vw] lg:w-[calc((100%-1.5rem)/2)]">
         {skillGroups.map((group, gi) => (
           <SkillGroupCard key={group.category} group={group} index={gi} delay={0} />
         ))}
@@ -74,7 +74,6 @@ export default function Skills() {
   // Visitors who turn off motion get the plain two-column grid.
   return (
     <section id="skills" className="relative py-16 md:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-surface/40" />
       <div className="container-x relative">
         {heading}
         <div className="grid gap-5 md:grid-cols-2 md:gap-6">
