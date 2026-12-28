@@ -36,7 +36,7 @@ export default function App() {
       <ScrollProgressBar />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
-        <Hero />
+        <Hero ready={!loading} />
         <About />
         <Skills />
         <Education />

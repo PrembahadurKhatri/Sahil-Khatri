@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
 import TypingText from "../components/TypingText.jsx";
 import IconTile from "../components/IconTile.jsx";
+import TerminalCard from "../components/TerminalCard.jsx";
 import { profile, skillGroups } from "../data/content.js";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -26,7 +27,7 @@ function TechMarquee() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const reduceMotion = useReducedMotion();
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -132,25 +133,9 @@ export default function Hero() {
             <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
           </div>
 
-          {/* developer.ts code card on the bottom-left corner of the photo. */}
-          <motion.div
-            animate={float(6)}
-            className="absolute -bottom-6 -left-4 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-card-hover sm:-left-6 sm:w-56"
-          >
-            <div className="flex items-center gap-1.5 border-b border-line bg-base px-2.5 py-1.5 sm:px-3 sm:py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-line sm:h-2 sm:w-2" />
-              <span className="h-1.5 w-1.5 rounded-full bg-line sm:h-2 sm:w-2" />
-              <span className="h-1.5 w-1.5 rounded-full bg-accent sm:h-2 sm:w-2" />
-              <span className="ml-1.5 font-mono text-[9px] text-ink-faint sm:text-[10px]">developer.ts</span>
-            </div>
-            <pre className="px-2.5 py-2.5 font-mono text-[9.5px] leading-relaxed text-ink-muted sm:px-3.5 sm:py-3 sm:text-[11px]">
-              <span className="text-accent">const</span> developer = {"{"}
-              {"\n  "}stack: [<span className="text-accent">"MERN"</span>, <span className="text-accent">"Next.js"</span>],
-              {"\n  "}focus: <span className="text-accent">"Clean code"</span>,
-              {"\n"}{"}"}
-              <span className="text-accent">;</span>
-            </pre>
-          </motion.div>
+          {/* Terminal card on the bottom-right corner of the photo; types its
+              code out once the loading screen has gone. */}
+          <TerminalCard start={ready} className="absolute -bottom-7 -right-3 z-10 w-[15rem] sm:-right-6 sm:w-[17rem]" />
         </motion.div>
         </div>
       </div>

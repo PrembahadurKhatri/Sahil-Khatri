@@ -86,9 +86,10 @@
   </head>
   <body>
     <div id="root">
-      <!-- Plain-text version for search engines and visitors without JavaScript.
-           React replaces it as soon as the app starts. -->
-      <main style="max-width:44rem;margin:0 auto;padding:4rem 1.5rem;font-family:Inter,system-ui,sans-serif;color:#e7e9e8;background:#0b0d0c;line-height:1.6">
+      <!-- Plain-text version for search engines. Visually hidden (like a
+           screen-reader-only block) so it never flashes on screen before the
+           app loads; React replaces it as soon as the app starts. -->
+      <main style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
         <h1>Prem Khatri</h1>
         <p><strong>Full-Stack Developer in Pokhara, Nepal</strong></p>
         <p>I'm Prem Khatri, also known as Sahil Khatri, a full-stack developer who enjoys the whole path from a data model to a finished interface. Most of my work lives in React on the front end and Node.js/Express on the back, with clean APIs, sane auth and readable code.</p>
