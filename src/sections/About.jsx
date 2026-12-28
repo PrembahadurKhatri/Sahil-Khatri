@@ -1,16 +1,10 @@
-import { FiMapPin, FiMail, FiCheckCircle, FiClock, FiFolder, FiLayers, FiSmile } from "react-icons/fi";
+import { FiClock, FiFolder, FiLayers, FiSmile } from "react-icons/fi";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import AnimatedCounter from "../components/AnimatedCounter.jsx";
 import IconTile from "../components/IconTile.jsx";
 import { useSpotlight } from "../hooks/useSpotlight.js";
-import { profile, stats, skillGroups } from "../data/content.js";
-
-const FACTS = [
-  { icon: FiMapPin, label: "Location", value: profile.location, color: "#E5484D" },
-  { icon: FiMail, label: "Email", value: profile.email, color: "#3E63DD" },
-  { icon: FiCheckCircle, label: "Status", value: profile.availability, color: "accent" },
-];
+import { profile, stats } from "../data/content.js";
 
 // Per-card icon colour + short blurb, matched 1:1 with `stats` by index.
 const STAT_META = [
@@ -19,11 +13,6 @@ const STAT_META = [
   { icon: FiLayers, color: "#14B8A6", blurb: "From frontend to backend, always exploring." },
   { icon: FiSmile, color: "gold", blurb: "Because good work speaks for itself." },
 ];
-
-const STACK_NAMES = ["React", "Next.js", "Node.js", "Express", "MongoDB", "PostgreSQL", "Docker", "AWS"];
-const TECH_STACK = skillGroups
-  .flatMap((group) => group.items)
-  .filter((skill) => STACK_NAMES.includes(skill.name));
 
 function StatCard({ stat, meta, delay }) {
   const spotlight = useSpotlight();
@@ -52,31 +41,13 @@ export default function About() {
       <div className="container-x">
         <SectionHeading eyebrow="About Me" title="A little about how I work" />
 
-        <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+        <div className="grid gap-12 md:grid-cols-12 md:items-center md:gap-10">
           <div className="md:col-span-6">
             <Reveal>
               <p className="border-l-2 border-gold/60 pl-5 font-display text-lg leading-relaxed text-ink sm:text-xl md:pl-6 md:text-2xl">
                 {profile.bio}
               </p>
             </Reveal>
-
-            <dl className="mt-10 flex flex-col gap-3">
-              {FACTS.map((fact, i) => (
-                <Reveal
-                  as="div"
-                  key={fact.label}
-                  delay={0.05 * i}
-                  whileHover={{ x: 4 }}
-                  className="card-premium group flex items-center gap-4 rounded-2xl px-4 py-3"
-                >
-                  <IconTile icon={fact.icon} color={fact.color} size="sm" />
-                  <div className="min-w-0">
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">{fact.label}</dt>
-                    <dd className="break-words text-sm font-medium text-ink">{fact.value}</dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
           </div>
 
           <div className="md:col-span-6 md:pl-6">
@@ -85,19 +56,6 @@ export default function About() {
                 <StatCard key={stat.label} stat={stat} meta={STAT_META[i % STAT_META.length]} delay={0.06 * i} />
               ))}
             </div>
-          </div>
-        </div>
-
-        <div className="mt-12 md:mt-16">
-          <div className="hairline mb-8" aria-hidden="true" />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-6 md:gap-y-4">
-            <span className="w-full text-[11px] font-semibold uppercase tracking-[0.22em] text-gold sm:w-auto">Core Stack</span>
-            {TECH_STACK.map((tech) => (
-              <span key={tech.name} className="group inline-flex items-center gap-2.5 text-sm font-medium text-ink-muted">
-                <IconTile icon={tech.icon} color={tech.color} size="xs" />
-                {tech.name}
-              </span>
-            ))}
           </div>
         </div>
       </div>
