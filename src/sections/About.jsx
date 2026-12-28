@@ -28,11 +28,7 @@ export default function About() {
                 {profile.bio.map((para, i) => (
                   <p
                     key={i}
-                    className={
-                      i === 0
-                        ? "font-display text-lg leading-relaxed text-ink sm:text-xl"
-                        : "text-[0.95rem] leading-relaxed text-ink-muted sm:text-[1.02rem]"
-                    }
+                    className="text-[1rem] leading-[1.85] text-ink/80 sm:text-[1.075rem]"
                   >
                     {para}
                   </p>
