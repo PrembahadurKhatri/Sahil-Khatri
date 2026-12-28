@@ -44,6 +44,8 @@ export const profile = {
   logo: "/logoss.png",
   roles: ["Full-Stack Developer", "Backend-Focused Engineer", "Problem Solver"],
   tagline: "I build fast, reliable web applications from database to interface.",
+  // Short line for the hero; the longer bio below is used in About.
+  intro: "Full-stack developer building fast, reliable web apps — React on the front, Node.js and Express on the back.",
   bio: "I'm a full-stack developer who enjoys the whole path from a data model to a finished interface. Most of my work lives in React on the front end and Node.js/Express on the back — with a habit of caring about the parts nobody sees, like clean APIs, sane auth, and code the next person can actually read.",
   location: "Pokhara,Nepal",
   email: "sahilkhatrii750@gmail.com",

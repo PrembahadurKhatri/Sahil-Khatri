@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
 import TypingText from "../components/TypingText.jsx";
-import PulseDot from "../components/PulseDot.jsx";
 import IconTile from "../components/IconTile.jsx";
 import { profile, skillGroups } from "../data/content.js";
 
@@ -47,19 +46,9 @@ export default function Hero() {
         style={{ background: "rgb(var(--color-gold) / 0.14)" }}
       />
 
-      <div className="container-x relative z-10 grid gap-14 pt-28 pb-6 md:grid-cols-12 md:items-center md:gap-16 md:pt-32 md:pb-10">
+      <div className="container-x relative z-10 grid gap-10 pt-24 pb-6 md:grid-cols-12 md:items-center md:gap-16 md:pt-32 md:pb-10">
         <div className="md:col-span-7">
-          <motion.span
-            initial={{ y: 16, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, ease }}
-            className="eyebrow !normal-case !tracking-normal !text-xs !font-medium"
-          >
-            <PulseDot className="bg-accent" />
-            <span className="text-ink-muted">{profile.availability}</span>
-          </motion.span>
-
-          <div className="mt-6 overflow-hidden pb-2 md:mt-7">
+          <div className="overflow-hidden pb-2">
             <motion.h1
               initial={{ y: "105%" }}
               animate={{ y: "0%" }}
@@ -74,7 +63,7 @@ export default function Hero() {
             initial={{ width: 0 }}
             animate={{ width: "7rem" }}
             transition={{ duration: 1, delay: 0.5, ease }}
-            className="hairline mt-6"
+            className="hairline mt-4 md:mt-6"
             aria-hidden="true"
           />
 
@@ -82,7 +71,7 @@ export default function Hero() {
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease }}
-            className="mt-5 flex min-h-[2.25rem] flex-wrap items-baseline gap-2 font-display text-xl text-ink sm:text-2xl md:mt-6 md:text-3xl"
+            className="mt-4 flex min-h-[2.25rem] flex-wrap items-baseline gap-2 font-display text-xl text-ink sm:text-2xl md:mt-6 md:text-3xl"
           >
             <span className="italic text-ink-muted">I'm a</span>
             <TypingText words={profile.roles} className="text-emerald font-medium" />
@@ -92,16 +81,16 @@ export default function Hero() {
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.4, ease }}
-            className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-ink-muted md:mt-6 md:text-lg"
+            className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-ink-muted md:mt-6 md:text-lg"
           >
-            {profile.bio}
+            {profile.intro}
           </motion.p>
 
           <motion.div
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5, ease }}
-            className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4 md:mt-10"
+            className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4 md:mt-10"
           >
             <button type="button" onClick={() => scrollTo("projects")} className="btn-primary shine whitespace-nowrap px-4 py-3.5 sm:px-7">
               View Projects
