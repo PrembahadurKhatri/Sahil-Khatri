@@ -8,8 +8,13 @@ import { skillGroups } from "../data/content.js";
 
 const CATEGORY_COLORS = ["accent", "#6366F1", "#0EA5E9", "gold"];
 
+// Theme presets resolve to the CSS variables; brand hexes pass straight through.
+const cssColor = (c) => (c === "accent" || c === "gold" ? `rgb(var(--color-${c}))` : c);
+const tint = (c, pct) => `color-mix(in srgb, ${cssColor(c)} ${pct}%, transparent)`;
+
 function SkillGroupCard({ group, delay, index, className = "" }) {
   const spotlight = useSpotlight();
+  const color = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
 
   return (
     <Reveal
@@ -18,13 +23,21 @@ function SkillGroupCard({ group, delay, index, className = "" }) {
       delay={delay}
       whileHover={{ y: -6 }}
       className={`card-premium spotlight group relative overflow-hidden rounded-3xl p-5 sm:p-7 md:p-8 ${className}`}
+      style={{ borderColor: tint(color, 35) }}
     >
+      {/* Card wash in the category icon's own colour. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none !absolute inset-0"
+        style={{ background: `linear-gradient(150deg, ${tint(color, 16)} 0%, ${tint(color, 6)} 55%, transparent 100%)` }}
+      />
       <div className="flex items-center gap-4">
-        <IconTile icon={group.icon} color={CATEGORY_COLORS[index % CATEGORY_COLORS.length]} size="lg" />
+        <IconTile icon={group.icon} color={color} size="lg" />
         <div>
           <h3 className="font-display text-xl font-medium text-ink sm:text-2xl">{group.category}</h3>
           <span
-            className="mt-1.5 block h-px w-10 origin-left bg-gold transition-all duration-500 group-hover:w-20"
+            className="mt-1.5 block h-px w-10 origin-left transition-all duration-500 group-hover:w-20"
+            style={{ background: cssColor(color) }}
             aria-hidden="true"
           />
         </div>
@@ -38,7 +51,8 @@ function SkillGroupCard({ group, delay, index, className = "" }) {
             key={skill.name}
             whileHover={{ y: -3 }}
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            className="group/chip flex min-w-0 cursor-default items-center gap-2 rounded-2xl border border-line/70 bg-base/40 p-1.5 pr-2 text-[13px] font-medium sm:gap-3 sm:p-2 sm:pr-3 sm:text-sm text-ink transition-colors duration-300 hover:border-gold/40"
+            className="group/chip flex min-w-0 cursor-default items-center gap-2 rounded-2xl border p-1.5 pr-2 text-[13px] font-medium sm:gap-3 sm:p-2 sm:pr-3 sm:text-sm text-ink transition-colors duration-300"
+            style={{ background: tint(skill.color, 12), borderColor: tint(skill.color, 30) }}
           >
             <span className="group">
               <IconTile icon={skill.icon} color={skill.color} size="sm" />
@@ -63,7 +77,7 @@ export default function Skills() {
   const reduceMotion = useReducedMotion();
   if (!reduceMotion) {
     return (
-      <CardSlider id="skills" heading={heading} cardClassName="w-[84vw] sm:w-[66vw]" gridClassName="md:grid-cols-2">
+      <CardSlider id="skills" heading={heading} cardClassName="w-[84vw] sm:w-[66vw] md:w-[calc((var(--inner)-1.5rem)/2.25)]">
         {skillGroups.map((group, gi) => (
           <SkillGroupCard key={group.category} group={group} index={gi} delay={0} />
         ))}

@@ -357,10 +357,40 @@ h1, h2, h3, h4, .font-display {
   50% { opacity: 0; }
 }
 
-/* Horizontal card sliders: still scrollable, just without a visible bar. */
-.no-scrollbar {
+/* Horizontal card rows: no bar on phones (they swipe); a slim gold bar on
+   larger screens so mouse users can see and grab the sideways scroll. */
+.slider-track {
+  /* --pad matches .container-x's side padding at each breakpoint; --inner is
+     the width of the content column, which card widths are sized against. */
+  --pad: 1.25rem;
+  --inner: calc(min(100vw, 72rem) - 2 * var(--pad));
+  padding-inline: calc(max(0px, (100% - 72rem) / 2) + var(--pad));
+  scroll-padding-inline: calc(max(0px, (100% - 72rem) / 2) + var(--pad));
   scrollbar-width: none;
 }
-.no-scrollbar::-webkit-scrollbar {
+@media (min-width: 640px) {
+  .slider-track { --pad: 1.5rem; }
+}
+.slider-track::-webkit-scrollbar {
   display: none;
+}
+@media (min-width: 768px) {
+  .slider-track {
+    --pad: 2.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-gold) / 0.55) rgb(var(--color-border) / 0.35);
+  }
+  .slider-track::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+  }
+  .slider-track::-webkit-scrollbar-track {
+    background: rgb(var(--color-border) / 0.35);
+    border-radius: 999px;
+  }
+  .slider-track::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-gold) / 0.55);
+    border: 0;
+    border-radius: 999px;
+  }
 }
