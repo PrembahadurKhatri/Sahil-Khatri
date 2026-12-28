@@ -1,39 +1,18 @@
 import { FiClock, FiFolder, FiLayers, FiSmile } from "react-icons/fi";
 import Reveal from "../components/Reveal.jsx";
+import StatOrbit from "../components/StatOrbit.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
-import AnimatedCounter from "../components/AnimatedCounter.jsx";
-import IconTile from "../components/IconTile.jsx";
-import { useSpotlight } from "../hooks/useSpotlight.js";
 import { profile, stats } from "../data/content.js";
 
-// Per-card icon colour + short blurb, matched 1:1 with `stats` by index.
+// Per-stat icon colour, short orbit label and blurb, matched 1:1 with `stats` by index.
 const STAT_META = [
-  { icon: FiClock, color: "#3B82F6", blurb: "Learning and building something new every day." },
-  { icon: FiFolder, color: "#8B5CF6", blurb: "Real solutions, shipped for real people." },
-  { icon: FiLayers, color: "#14B8A6", blurb: "From frontend to backend, always exploring." },
-  { icon: FiSmile, color: "gold", blurb: "Because good work speaks for itself." },
+  { short: "Experience", icon: FiClock, color: "#3B82F6", blurb: "Learning and building something new every day." },
+  { short: "Projects", icon: FiFolder, color: "#8B5CF6", blurb: "Real solutions, shipped for real people." },
+  { short: "Technologies", icon: FiLayers, color: "#14B8A6", blurb: "From frontend to backend, always exploring." },
+  { short: "Satisfaction", icon: FiSmile, color: "gold", blurb: "Because good work speaks for itself." },
 ];
 
-function StatCard({ stat, meta, delay }) {
-  const spotlight = useSpotlight();
-
-  return (
-    <Reveal
-      ref={spotlight.ref}
-      onMouseMove={spotlight.onMouseMove}
-      delay={delay}
-      whileHover={{ y: -6 }}
-      className="card-premium spotlight group rounded-3xl p-4 sm:p-6"
-    >
-      <IconTile icon={meta.icon} color={meta.color} size="md" />
-      <div className="mt-4 font-display text-3xl font-medium text-ink sm:mt-5 sm:text-4xl">
-        <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-      </div>
-      <p className="mt-1.5 text-sm font-semibold leading-snug text-ink">{stat.label}</p>
-      <p className="mt-1 text-xs leading-relaxed text-ink-faint">{meta.blurb}</p>
-    </Reveal>
-  );
-}
+const ORBIT_ITEMS = stats.map((stat, i) => ({ key: stat.label, ...stat, ...STAT_META[i % STAT_META.length] }));
 
 export default function About() {
   return (
@@ -51,11 +30,7 @@ export default function About() {
           </div>
 
           <div className="md:col-span-6 md:pl-6">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {stats.map((stat, i) => (
-                <StatCard key={stat.label} stat={stat} meta={STAT_META[i % STAT_META.length]} delay={0.06 * i} />
-              ))}
-            </div>
+            <StatOrbit items={ORBIT_ITEMS} />
           </div>
         </div>
       </div>
