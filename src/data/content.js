@@ -79,9 +79,15 @@ export const profile = {
   ],
 };
 
+// Experience and project counts grow on their own each new year:
+// +1 year of experience (counted from 2023) and +5 projects (10 in 2026).
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS_OF_EXPERIENCE = Math.max(3, CURRENT_YEAR - 2023);
+const PROJECTS_DELIVERED = Math.max(10, 10 + (CURRENT_YEAR - 2026) * 5);
+
 export const stats = [
-  { label: "Years of Experience", value: 3, suffix: "+" },
-  { label: "Projects Delivered", value: 10, suffix: "+" },
+  { label: "Years of Experience", value: YEARS_OF_EXPERIENCE, suffix: "+" },
+  { label: "Projects Delivered", value: PROJECTS_DELIVERED, suffix: "+" },
   { label: "Technologies Used", value: 25, suffix: "+" },
   { label: "Client Satisfaction", value: 98, suffix: "%" },
 ];
