@@ -39,7 +39,16 @@ function JobCard({ job, index, open, onToggle }) {
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       className="card-premium spotlight group relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl p-5 pl-6 md:flex-row md:gap-7 md:p-7 md:pl-8"
+      style={{ borderColor: `color-mix(in srgb, ${style.strip} 35%, transparent)` }}
     >
+      {/* Solid backing on phones so a card sliding over another fully covers it */}
+      <span aria-hidden="true" className="pointer-events-none !absolute inset-0 bg-base md:hidden" />
+      {/* Card wash in the icon's own colour, like the skill cards */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none !absolute inset-0"
+        style={{ background: `linear-gradient(150deg, color-mix(in srgb, ${style.strip} 16%, transparent) 0%, color-mix(in srgb, ${style.strip} 6%, transparent) 55%, transparent 100%)` }}
+      />
       {/* Coloured strip down the left edge and a soft glow in the corner */}
       <span aria-hidden="true" className="!absolute inset-y-6 left-0 w-1 rounded-r-full" style={{ background: style.strip }} />
       <span
@@ -138,7 +147,12 @@ export default function Experience() {
             {experience.map((job, i) => {
               const strip = JOB_STYLES[i % JOB_STYLES.length].strip;
               return (
-                <li key={job.role + job.period} className="relative">
+                <li
+                  key={job.role + job.period}
+                  // Phones: each card pins under the navbar and the next one slides up over it.
+                  className={`relative ${openIndex === i ? "" : "max-md:sticky"}`}
+                  style={{ top: `${88 + i * 14}px` }}
+                >
                   {/* Glowing dot on the rail */}
                   <span
                     aria-hidden="true"

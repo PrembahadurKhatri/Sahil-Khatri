@@ -27,7 +27,16 @@ function DegreeCard({ item, index, open, onToggle }) {
       whileHover={{ y: -5 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       className="card-premium spotlight group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 pl-7 md:p-7 md:pl-8"
+      style={{ borderColor: `color-mix(in srgb, ${tone.strip} 35%, transparent)` }}
     >
+      {/* Solid backing on phones so a card sliding over another fully covers it */}
+      <span aria-hidden="true" className="pointer-events-none !absolute inset-0 bg-base md:hidden" />
+      {/* Card wash in the icon's own colour, like the skill cards */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none !absolute inset-0"
+        style={{ background: `linear-gradient(150deg, color-mix(in srgb, ${tone.strip} 16%, transparent) 0%, color-mix(in srgb, ${tone.strip} 6%, transparent) 55%, transparent 100%)` }}
+      />
       {/* Coloured strip down the left edge and a soft glow in the corner */}
       <span aria-hidden="true" className="!absolute inset-y-6 left-0 w-1 rounded-r-full" style={{ background: tone.strip }} />
       <span
@@ -108,7 +117,12 @@ export default function Education() {
           {/* Equal heights while closed; an opened card grows on its own */}
           <ol className={`grid gap-5 md:grid-cols-2 md:gap-6 ${openIndex === null ? "auto-rows-fr" : "items-start"}`}>
             {education.map((item, i) => (
-              <li key={item.degree}>
+              <li
+                key={item.degree}
+                // Phones: each card pins under the navbar and the next one slides up over it.
+                className={openIndex === i ? "" : "max-md:sticky"}
+                style={{ top: `${88 + i * 14}px` }}
+              >
                 <DegreeCard item={item} index={i} open={openIndex === i} onToggle={() => setOpenIndex(openIndex === i ? null : i)} />
               </li>
             ))}

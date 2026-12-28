@@ -165,11 +165,12 @@ h1, h2, h3, h4, .font-display {
      same in light and dark mode. */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white;
-    background: linear-gradient(180deg, rgb(128 222 176) -40%, rgb(70 186 134) 55%, rgb(70 186 134 / 0.9));
+    /* WhatsApp green */
+    background: linear-gradient(180deg, rgb(72 226 132) -40%, rgb(37 211 102) 50%, rgb(30 185 85));
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
-      inset 0 -2px 6px rgb(0 0 0 / 0.2),
-      0 10px 28px -10px rgb(70 186 134 / 0.8);
+      inset 0 -2px 6px rgb(0 0 0 / 0.18),
+      0 10px 28px -10px rgb(37 211 102 / 0.8);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   .btn-primary:hover {
@@ -177,7 +178,7 @@ h1, h2, h3, h4, .font-display {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.4),
       inset 0 -2px 6px rgb(0 0 0 / 0.2),
-      0 16px 36px -10px rgb(70 186 134 / 0.9);
+      0 16px 36px -10px rgb(37 211 102 / 0.9);
   }
 
   /* Secondary button: glass with gold hairline. */
