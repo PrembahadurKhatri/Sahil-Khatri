@@ -161,7 +161,7 @@ export default function Projects() {
   const reduceMotion = useReducedMotion();
   if (!reduceMotion) {
     return (
-      <CardSlider id="projects" heading={heading} cardClassName="w-[84vw] sm:w-[60vw] md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]">
+      <CardSlider id="projects" heading={heading} cardClassName="w-[84vw] sm:w-[60vw]" gridClassName="md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} compact />
         ))}
