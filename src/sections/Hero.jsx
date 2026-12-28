@@ -1,10 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiArrowDown } from "react-icons/fi";
-import { FaLaptopCode } from "react-icons/fa";
 import TypingText from "../components/TypingText.jsx";
 import PulseDot from "../components/PulseDot.jsx";
 import IconTile from "../components/IconTile.jsx";
-import { profile, stats, skillGroups } from "../data/content.js";
+import { profile, skillGroups } from "../data/content.js";
 
 const ease = [0.22, 1, 0.36, 1];
 const TECH = skillGroups.flatMap((g) => g.items);
@@ -31,7 +30,6 @@ function TechMarquee() {
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const experienceStat = stats[0];
 
   const float = (d) => (reduceMotion ? undefined : { y: [0, -10, 0], transition: { duration: d, repeat: Infinity, ease: "easeInOut" } });
 
@@ -144,23 +142,10 @@ export default function Hero() {
             <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
           </div>
 
-          <div className="absolute -bottom-6 -left-4 z-10 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card-hover sm:-left-6 sm:px-5 sm:py-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent sm:h-11 sm:w-11">
-              <FaLaptopCode size={18} />
-            </span>
-            <div>
-              <p className="text-xl font-semibold leading-none text-ink">
-                {experienceStat.value}
-                {experienceStat.suffix}
-              </p>
-              <p className="mt-1 text-xs text-ink-muted">{experienceStat.label}</p>
-            </div>
-          </div>
-
-          {/* developer.ts code card sitting on the top corner of the photo. */}
+          {/* developer.ts code card on the bottom-left corner of the photo. */}
           <motion.div
             animate={float(6)}
-            className="absolute -right-2 -top-5 z-10 w-44 overflow-hidden rounded-xl border border-line bg-surface shadow-card-hover sm:-right-4 sm:-top-6 sm:w-52"
+            className="absolute -bottom-6 -left-4 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-card-hover sm:-left-6 sm:w-56"
           >
             <div className="flex items-center gap-1.5 border-b border-line bg-base px-2.5 py-1.5 sm:px-3 sm:py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-line sm:h-2 sm:w-2" />
