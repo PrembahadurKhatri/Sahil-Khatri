@@ -357,8 +357,7 @@ h1, h2, h3, h4, .font-display {
   50% { opacity: 0; }
 }
 
-/* Horizontal card rows: no bar on phones (they swipe); a slim gold bar on
-   larger screens so mouse users can see and grab the sideways scroll. */
+/* Horizontal card rows: no visible scrollbar (swipe, trackpad or mouse drag). */
 .slider-track {
   /* --pad matches .container-x's side padding at each breakpoint; --inner is
      the width of the content column, which card widths are sized against. */
@@ -375,22 +374,5 @@ h1, h2, h3, h4, .font-display {
   display: none;
 }
 @media (min-width: 768px) {
-  .slider-track {
-    --pad: 2.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-gold) / 0.55) rgb(var(--color-border) / 0.35);
-  }
-  .slider-track::-webkit-scrollbar {
-    display: block;
-    height: 6px;
-  }
-  .slider-track::-webkit-scrollbar-track {
-    background: rgb(var(--color-border) / 0.35);
-    border-radius: 999px;
-  }
-  .slider-track::-webkit-scrollbar-thumb {
-    background: rgb(var(--color-gold) / 0.55);
-    border: 0;
-    border-radius: 999px;
-  }
+  .slider-track { --pad: 2.5rem; }
 }
