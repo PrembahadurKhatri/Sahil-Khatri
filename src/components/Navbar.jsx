@@ -104,7 +104,7 @@ export default function Navbar({ theme, toggleTheme }) {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((o) => !o)}
-              className="btn-ghost !h-10 !w-10 touch-manipulation !p-0 lg:!hidden"
+              className="btn-ghost btn-themed !h-10 !w-10 touch-manipulation !p-0 lg:!hidden"
             >
               {open ? <FiX size={18} /> : <FiMenu size={18} />}
             </button>

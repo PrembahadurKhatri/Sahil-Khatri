@@ -10,7 +10,7 @@ export default function ThemeToggle({ theme, toggleTheme, className = "" }) {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
-      className={`btn-ghost relative !h-10 !w-10 overflow-hidden !p-0 ${className}`}
+      className={`btn-ghost btn-themed relative !h-10 !w-10 overflow-hidden !p-0 ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
