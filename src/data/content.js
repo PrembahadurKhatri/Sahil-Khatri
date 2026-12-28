@@ -50,7 +50,7 @@ export const profile = {
   phone: "+977 9827169125",
   // Digits only, country code first, no "+" or spaces — used to build the wa.me link.
   whatsapp: "9779827169125",
-  photo: "/mee.jpg",
+  photo: "/prem-portrait.webp",
   hours: "24/7 — I respond to every message personally",
 
   availability: "Open to freelance & full-time opportunities",
