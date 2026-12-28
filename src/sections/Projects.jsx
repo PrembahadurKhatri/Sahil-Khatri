@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import PinnedHorizontal from "../components/PinnedHorizontal.jsx";
+import CardSlider from "../components/CardSlider.jsx";
 import { FiArrowUpRight, FiChevronDown, FiChevronUp, FiGithub } from "react-icons/fi";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
@@ -161,11 +161,11 @@ export default function Projects() {
   const reduceMotion = useReducedMotion();
   if (!reduceMotion) {
     return (
-      <PinnedHorizontal id="projects" heading={heading} cardClassName="w-[84vw] sm:w-[60vw] md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]">
+      <CardSlider id="projects" heading={heading} cardClassName="w-[84vw] sm:w-[60vw] md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]">
         {projects.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} compact />
         ))}
-      </PinnedHorizontal>
+      </CardSlider>
     );
   }
 

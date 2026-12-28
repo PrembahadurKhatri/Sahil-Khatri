@@ -356,3 +356,11 @@ h1, h2, h3, h4, .font-display {
 @keyframes term-blink {
   50% { opacity: 0; }
 }
+
+/* Horizontal card sliders: still scrollable, just without a visible bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import PinnedHorizontal from "../components/PinnedHorizontal.jsx";
+import CardSlider from "../components/CardSlider.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import IconTile from "../components/IconTile.jsx";
@@ -63,11 +63,11 @@ export default function Skills() {
   const reduceMotion = useReducedMotion();
   if (!reduceMotion) {
     return (
-      <PinnedHorizontal id="skills" heading={heading} cardClassName="w-[84vw] sm:w-[66vw] lg:w-[calc((100%-1.5rem)/2)]">
+      <CardSlider id="skills" heading={heading} cardClassName="w-[84vw] sm:w-[66vw] lg:w-[calc((100%-1.5rem)/2)]">
         {skillGroups.map((group, gi) => (
           <SkillGroupCard key={group.category} group={group} index={gi} delay={0} />
         ))}
-      </PinnedHorizontal>
+      </CardSlider>
     );
   }
 
