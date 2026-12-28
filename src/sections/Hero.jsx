@@ -114,7 +114,8 @@ export default function Hero() {
 
         </div>
 
-        <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm md:col-span-5 md:max-w-none">
+        {/* Photo first on phones (order-first), back to the right column on md+. */}
+        <div className="relative order-first mx-auto w-full max-w-[18rem] sm:max-w-sm md:order-none md:col-span-5 md:max-w-none">
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
