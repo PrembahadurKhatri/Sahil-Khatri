@@ -218,6 +218,28 @@ export const projects = [
     live: "https://khuling-project-k2te.vercel.app/",
   },
   {
+    id: "sanjeevani-group-of-companies",
+    title: "Sanjeevani Group of Companies",
+    tagline: "Official website for a group of 18+ companies",
+    description:
+      "The official website of Sanjeevani Group, bringing together 18–19 companies under one umbrella. Each company gets its own presence alongside group-wide information, news and contact details, backed by a database-driven admin with secure authentication.",
+    image: "/sanjeevani.png",
+    tags: ["Next.js", "React", "Prisma", "PostgreSQL", "Zod", "TypeScript"],
+    github: "https://github.com/PrembahadurKhatri/Sanjeevani-Group-of-Companies",
+    live: "https://sanjeevani-group-of-companies.vercel.app",
+  },
+  {
+    id: "tuition-teacher-pokhara",
+    title: "Tuition Teacher Pokhara",
+    tagline: "Connecting home tutors with students across Pokhara",
+    description:
+      "A tuition agency platform for Pokhara. Tutors register once with their subjects, availability and CV, and families find qualified teachers for home tuition. A secure admin dashboard manages tutor applications, hires and demo classes, notes, and revenue reports with exports.",
+    image: "/tuition.png",
+    tags: ["Next.js", "React", "MongoDB", "TypeScript", "Tailwind", "Cloudinary"],
+    github: "https://github.com/PrembahadurKhatri/tuition-teacher-pokhara",
+    live: "https://tuition.asva.com.np/",
+  },
+  {
     id: "Made-in-Nepal",
     title: "Made in Nepal",
     tagline: "E-commerce platform for Nepali artisans",
@@ -238,17 +260,6 @@ export const projects = [
     tags: ["React", "Node.js", "MongoDB", "Express", "TypeScript", "Tailwind"],
     github: "https://github.com/PrembahadurKhatri/TheArena",
     live: "https://the-arena-eosin.vercel.app/",
-  },
-  {
-    id: "sanjeevani-group-of-companies",
-    title: "Sanjeevani Group of Companies",
-    tagline: "Official website for a group of 18+ companies",
-    description:
-      "The official website of Sanjeevani Group, bringing together 18–19 companies under one umbrella. Each company gets its own presence alongside group-wide information, news and contact details, backed by a database-driven admin with secure authentication.",
-    image: "/sanjeevani.jpg",
-    tags: ["Next.js", "React", "Prisma", "PostgreSQL", "Zod", "TypeScript"],
-    github: "https://github.com/PrembahadurKhatri/Sanjeevani-Group-of-Companies",
-    live: "https://sanjeevani-group-of-companies.vercel.app",
   },
   {
     id: "wedding-invitation",
