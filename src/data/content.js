@@ -237,7 +237,7 @@ export const projects = [
     image: "/tuition.png",
     tags: ["Next.js", "React", "MongoDB", "TypeScript", "Tailwind", "Cloudinary"],
     github: "https://github.com/PrembahadurKhatri/tuition-teacher-pokhara",
-    live: "https://tuition.asva.com.np/",
+    live: "https://tuition-teacher-pokhara.vercel.app/",
   },
   {
     id: "Made-in-Nepal",
